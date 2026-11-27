@@ -308,7 +308,7 @@ export default function Hero() {
                 <Link href={currentSlide.link}>
                   <Button
                     size="lg"
-                    className="h-11 sm:h-13 px-7 sm:px-9 rounded-none bg-white text-[#1A1A1A] hover:bg-[#C9A27E] hover:text-white transition-all duration-500 font-medium tracking-[0.2em] text-[11px] sm:text-xs uppercase group shadow-2xl"
+                    className="h-11 sm:h-13 rounded-lg bg-[#064E3B] px-7 sm:px-9 text-white hover:bg-[#043D30] transition-all duration-500 font-medium tracking-[0.2em] text-[11px] sm:text-xs uppercase group shadow-2xl"
                   >
                     {currentSlide.buttonText}
                     <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5" />
@@ -318,9 +318,8 @@ export default function Hero() {
                 {currentSlide.secondaryText && currentSlide.secondaryLink && (
                   <Link href={currentSlide.secondaryLink}>
                     <Button
-                      variant="outline"
                       size="lg"
-                      className="h-11 sm:h-13 px-6 sm:px-8 rounded-none border-white/40 text-white bg-black/25 backdrop-blur-sm hover:bg-white/20 hover:border-white transition-all duration-500 font-light tracking-[0.2em] text-[11px] sm:text-xs uppercase"
+                      className="h-11 sm:h-13 rounded-lg bg-[#064E3B] px-6 sm:px-8 text-white hover:bg-[#043D30] transition-all duration-500 font-light tracking-[0.2em] text-[11px] sm:text-xs uppercase"
                     >
                       {currentSlide.secondaryText}
                     </Button>

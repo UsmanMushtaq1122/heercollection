@@ -65,7 +65,7 @@ export default function PaymentSecurity() {
           {FEATURES.map((feature, index) => (
             <Reveal key={feature.title} delay={index * 0.08}>
               <div className="group flex h-full flex-col rounded-sm border border-white/10 bg-white/[0.03] p-7 transition-all duration-500 hover:border-[#C9A27E]/60 hover:bg-white/[0.06]">
-                <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[#C9A27E]/40 text-[#C9A27E] transition-colors duration-500 group-hover:bg-[#C9A27E] group-hover:text-[#1A1A1A]">
+                <div className="flex h-14 w-14 items-center justify-center rounded-full border border-white/40 text-white transition-colors duration-500 group-hover:bg-white/10 group-hover:text-white">
                   <feature.icon className="h-6 w-6" strokeWidth={1.5} />
                 </div>
                 <h3 className="mt-6 text-base font-medium tracking-wide text-[#F8F5F2]">

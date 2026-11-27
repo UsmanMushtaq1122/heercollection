@@ -125,7 +125,7 @@ export default function OrderSummary({
           <button
             type="button"
             onClick={() => setIsMobileSummaryOpen(!isMobileSummaryOpen)}
-            style={{ display: "flex", alignItems: "center", gap: "8px", color: "#005BD3", fontSize: "14px", fontWeight: 500, minWidth: 0, flex: "1 1 0", overflow: "hidden" }}
+            style={{ display: "flex", alignItems: "center", gap: "8px", color: "#064E3B", fontSize: "14px", fontWeight: 500, minWidth: 0, flex: "1 1 0", overflow: "hidden" }}
           >
             <ShoppingBag style={{ width: 16, height: 16, flexShrink: 0 }} />
             <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
@@ -207,7 +207,7 @@ export default function OrderSummary({
             htmlFor="coupon-input"
             style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.08em", color: "#4b5563", marginBottom: 8 }}
           >
-            <Tag style={{ width: 14, height: 14, color: "#005BD3" }} />
+            <Tag style={{ width: 14, height: 14, color: "#064E3B" }} />
             Discount Code
           </label>
 

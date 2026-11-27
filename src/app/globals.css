@@ -1,12 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f8f5f2;
-  --foreground: #1a1a1a;
-  --secondary: #e8ddd4;
-  --accent-gold: #c9a27e;
-  --accent-gold-light: #d4b396;
-  --accent-gold-dark: #b8906a;
+  --primary-green: #064e3b;
+  --deep-green: #043d30;
+  --secondary-green: #0b5d48;
+  --background: #f3ebdd;
+  --card-background: #faf7f0;
+  --foreground: #123d32;
+  --secondary-text: #6b5548;
+  --button-text: #ffffff;
+  --secondary: var(--card-background);
+  --accent-gold: var(--primary-green);
+  --accent-gold-light: var(--secondary-green);
+  --accent-gold-dark: var(--deep-green);
 
   /* ── Header height system ────────────────────────────────────────
      These are the single source of truth for all layout offsets.
@@ -31,6 +37,12 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-secondary: var(--secondary);
+  --color-primary-green: var(--primary-green);
+  --color-deep-green: var(--deep-green);
+  --color-secondary-green: var(--secondary-green);
+  --color-card-background: var(--card-background);
+  --color-secondary-text: var(--secondary-text);
+  --color-button-text: var(--button-text);
   --color-accent-gold: var(--accent-gold);
   --color-accent-gold-light: var(--accent-gold-light);
   --color-accent-gold-dark: var(--accent-gold-dark);
@@ -152,13 +164,134 @@ body {
   }
 }
 
+/* Keep legacy page utilities aligned with the shared storefront palette. */
+[class~="bg-[#111111]"],
+[class~="bg-[#141414]"],
+[class~="bg-[#1A1A1A]"],
+[class~="bg-[#252525]"],
+[class~="bg-[#C9A27E]"] {
+  background-color: var(--primary-green) !important;
+}
+
+[class~="bg-[#C9A27E]/0"] {
+  background-color: transparent !important;
+}
+
+[class~="bg-[#C9A27E]/5"],
+[class~="bg-[#C9A27E]/10"],
+[class~="bg-[#C9A27E]/15"],
+[class~="bg-[#C9A27E]/20"] {
+  background-color: color-mix(in srgb, var(--secondary-green) 10%, transparent) !important;
+}
+
+[class~="bg-[#F8F5F2]"] {
+  background-color: var(--background) !important;
+}
+
+[class~="bg-[#E8DDD4]"],
+[class~="bg-[#FAFAF8]"],
+[class~="bg-white"] {
+  background-color: var(--card-background) !important;
+}
+
+[class~="text-[#1A1A1A]"],
+[class~="text-[#111111]"] {
+  color: var(--foreground) !important;
+}
+
+[class*="text-[#1A1A1A]/"],
+[class*="text-[#111111]/"] {
+  color: var(--secondary-text) !important;
+}
+
+[class~="text-[#C9A27E]"] {
+  color: var(--primary-green) !important;
+}
+
+[class*="text-[#C9A27E]/"] {
+  color: var(--secondary-green) !important;
+}
+
+[class~="text-[#B8906A]"] {
+  color: var(--deep-green) !important;
+}
+
+[class~="border-[#C9A27E]"],
+[class~="border-[#C9A27E]/30"] {
+  border-color: var(--primary-green) !important;
+}
+
+[class*="border-[#C9A27E]/"] {
+  border-color: color-mix(in srgb, var(--primary-green) 25%, transparent) !important;
+}
+
+[class*="ring-[#C9A27E]"] {
+  --tw-ring-color: var(--primary-green) !important;
+}
+
+[class*="focus:border-[#C9A27E]"]:focus,
+[class*="focus-visible:border-[#C9A27E]"]:focus-visible,
+[class*="hover:border-[#C9A27E]"]:hover {
+  border-color: var(--primary-green) !important;
+}
+
+[class*="focus:ring-[#C9A27E]"]:focus,
+[class*="focus-visible:ring-[#C9A27E]"]:focus-visible {
+  --tw-ring-color: var(--primary-green) !important;
+}
+
+[class*="accent-[#C9A27E]"] {
+  accent-color: var(--primary-green) !important;
+}
+
+[class*="fill-[#C9A27E]"] {
+  fill: var(--primary-green) !important;
+}
+
+[class*="hover:bg-[#C9A27E]"]:hover,
+[class*="hover:bg-[#1A1A1A]"]:hover,
+[class*="hover:bg-[#111111]"]:hover {
+  background-color: var(--deep-green) !important;
+}
+
+[class*="hover:text-[#C9A27E]"]:hover,
+[class*="hover:text-[#B8906A]"]:hover {
+  color: var(--primary-green) !important;
+}
+
+button[class~="bg-[#111111]"],
+button[class~="bg-[#141414]"],
+button[class~="bg-[#1A1A1A]"],
+button[class~="bg-[#252525]"],
+button[class~="bg-[#C9A27E]"],
+button[class~="bg-emerald-700"],
+a[class~="bg-[#111111]"],
+a[class~="bg-[#141414]"],
+a[class~="bg-[#1A1A1A]"],
+a[class~="bg-[#252525]"],
+a[class~="bg-[#C9A27E]"],
+a[class~="bg-emerald-700"] {
+  background-color: var(--primary-green) !important;
+  border-radius: 0.75rem;
+  color: var(--button-text) !important;
+}
+
+button[class*="hover:bg-[#C9A27E]"]:hover,
+button[class*="hover:bg-[#1A1A1A]"]:hover,
+button[class*="hover:bg-[#111111]"]:hover,
+a[class*="hover:bg-[#C9A27E]"]:hover,
+a[class*="hover:bg-[#1A1A1A]"]:hover,
+a[class*="hover:bg-[#111111]"]:hover {
+  background-color: var(--deep-green) !important;
+}
+
 * {
   -webkit-tap-highlight-color: transparent;
 }
 
 ::selection {
-  background-color: var(--accent-gold);
-  color: white;
+  background-color: var(--primary-green);
+  color: var(--button-text);
 }
 
 ::-webkit-scrollbar {
@@ -175,7 +308,7 @@ body {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-gold);
+  background: var(--primary-green);
 }
 
 .luxury-gradient {

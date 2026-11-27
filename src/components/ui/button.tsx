@@ -11,17 +11,17 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-[#1A1A1A] text-white hover:bg-[#1A1A1A]/90",
-        destructive: "bg-red-500 text-white hover:bg-red-600",
+        default: "bg-[#064E3B] text-white hover:bg-[#043D30]",
+        destructive: "bg-[#064E3B] text-white hover:bg-[#043D30]",
         outline:
-          "border border-[#1A1A1A]/20 bg-transparent hover:bg-[#1A1A1A]/5",
-        secondary: "bg-[#E8DDD4] text-[#1A1A1A] hover:bg-[#E8DDD4]/80",
-        ghost: "hover:bg-[#E8DDD4]/50",
-        link: "underline-offset-4 hover:underline text-[#C9A27E]",
-        gold: "bg-[#C9A27E] text-white hover:bg-[#C9A27E]/90",
+          "border border-[#064E3B]/20 bg-[#064E3B] text-white hover:bg-[#043D30]",
+        secondary: "bg-[#0B5D48] text-white hover:bg-[#043D30]",
+        ghost: "text-[#123D32] hover:bg-[#0B5D48]/10",
+        link: "underline-offset-4 hover:underline text-[#064E3B]",
+        gold: "bg-[#064E3B] text-white hover:bg-[#043D30]",
       },
       size: {
-        default: "h-10 px-6 py-2",
+        default: "h-10 rounded-lg px-6 py-2",
         sm: "h-9 px-4",
         lg: "h-12 px-8 text-base",
         xl: "h-14 px-10 text-lg",

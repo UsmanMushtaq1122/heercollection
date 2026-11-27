@@ -98,7 +98,7 @@ export default function AnnouncementBar() {
   return (
     <aside
       ref={barRef}
-      className="relative z-50 flex min-h-9 w-full items-center justify-center overflow-hidden border-b border-white/[0.08] bg-[#111111]/97 backdrop-blur-sm py-1 sm:py-0"
+      className="relative z-50 flex min-h-9 w-full items-center justify-center overflow-hidden border-b border-white/[0.08] bg-[#064E3B] py-1 sm:py-0"
       aria-label="Announcement bar"
     >
       {/* Animated message */}
@@ -118,7 +118,7 @@ export default function AnnouncementBar() {
           {message.link && (
             <Link
               href={message.link}
-              className="ml-1 shrink-0 text-[11px] font-medium tracking-[0.1em] text-[#C9A27E] underline-offset-2 transition-all hover:underline hover:text-[#d4b396] sm:text-xs"
+              className="ml-1 shrink-0 text-[11px] font-medium tracking-[0.1em] text-white underline-offset-2 transition-all hover:underline hover:text-white/80 sm:text-xs"
             >
               {message.cta || "Shop Now"}
             </Link>

@@ -60,12 +60,12 @@ export default function WhatsAppFloatingButton() {
   const isValidNumber = Boolean(number && /^\d{8,15}$/.test(number));
 
   useEffect(() => {
-    if (!isValidNumber) {
-      console.error(
-        "WhatsApp support is unavailable. Set NEXT_PUBLIC_WHATSAPP_NUMBER to a valid international number."
+    if (configuredNumber && !isValidNumber) {
+      console.warn(
+        "NEXT_PUBLIC_WHATSAPP_NUMBER is invalid. Use an international phone number with 8 to 15 digits."
       );
     }
-  }, [isValidNumber]);
+  }, [configuredNumber, isValidNumber]);
 
   if (!isValidNumber || !number) return null;
 

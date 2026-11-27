@@ -3,7 +3,6 @@
 import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { Search, User, Heart, ShoppingBag } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -38,7 +37,6 @@ function LuxuryHamburger({ className }: { className?: string }) {
 export default function Header() {
   const { settings } = useSiteSettings();
   const {
-    isScrolled,
     setScrolled,
     toggleMobileMenu,
     toggleSearch,
@@ -49,11 +47,6 @@ export default function Header() {
   const wishlistCount = useWishlistStore((s) => s.items.length);
   const [mounted, setMounted] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
-
-  // Detect route — homepage gets transparent hero overlay; every other page
-  // gets a solid background so icons are readable on the light content below.
-  const pathname   = usePathname();
-  const isHomePage = pathname === "/";
 
   useEffect(() => {
     setMounted(true);
@@ -103,14 +96,6 @@ export default function Header() {
     };
   }, []);
 
-  // ------------------------------------------------------------------
-  // Background:
-  //   Homepage + not scrolled → transparent gradient (hero overlay)
-  //   Homepage + scrolled     → solid frosted dark
-  //   Any internal page       → always solid (light content below)
-  // ------------------------------------------------------------------
-  const isSolid = isScrolled || !isHomePage;
-
   return (
     <motion.header
       ref={headerRef}
@@ -125,12 +110,7 @@ export default function Header() {
 
       {/* Row 2: Navbar (always stacked directly below Announcement Bar with 0 overlap) */}
       <nav
-        className={cn(
-          "w-full transition-[background-color,border-color,box-shadow] duration-300 ease-out",
-          isSolid
-            ? "bg-[#111111]/95 backdrop-blur-md border-b border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.4)]"
-            : "bg-gradient-to-b from-black/75 via-black/30 to-transparent border-b border-transparent"
-        )}
+        className="w-full border-b border-white/10 bg-[#064E3B] shadow-[0_8px_32px_rgba(0,0,0,0.2)] transition-[background-color,border-color,box-shadow] duration-300 ease-out"
       >
         <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="relative flex h-[56px] items-center justify-between md:h-[62px]">
@@ -191,7 +171,7 @@ export default function Header() {
                 width={768}
                 height={768}
                 priority
-                className="h-10 w-auto sm:h-12 md:h-14 transition-transform duration-300 group-hover:scale-[1.03]"
+                className="h-10 w-auto brightness-0 invert sm:h-12 md:h-14 transition-transform duration-300 group-hover:scale-[1.03]"
               />
             </Link>
           </div>

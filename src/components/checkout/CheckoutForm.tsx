@@ -339,7 +339,7 @@ export default function CheckoutForm({
   if (orderPlaced) {
     return (
       <div className="rounded-2xl border border-gray-200 bg-white p-8 md:p-12 text-center shadow-sm">
-        <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-blue-50 text-[#005BD3]">
+        <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-[#0B5D48]/5 text-[#064E3B]">
           <Check className="h-10 w-10 stroke-[2.5]" />
         </div>
         <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-gray-900">
@@ -353,7 +353,7 @@ export default function CheckoutForm({
         <div className="mx-auto my-6 max-w-md rounded-xl border border-gray-200 bg-gray-50/80 p-5 text-left">
           <div className="flex items-center justify-between text-sm py-1 border-b border-gray-200">
             <span className="text-gray-500">Order Number</span>
-            <span className="font-mono font-bold text-[#005BD3]">
+            <span className="font-mono font-bold text-[#064E3B]">
               {placedOrderNumber}
             </span>
           </div>
@@ -412,10 +412,10 @@ export default function CheckoutForm({
         </div>
 
         {deliveryMethod === "store_pickup" && (
-          <div className="mx-auto mb-6 max-w-md rounded-xl border border-blue-200 bg-blue-50/60 p-4 text-left text-xs text-blue-900">
+          <div className="mx-auto mb-6 max-w-md rounded-xl border border-[#0B5D48]/20 bg-[#0B5D48]/5 p-4 text-left text-xs text-[#123D32]">
             <p className="font-semibold">🏪 Store Pickup Location:</p>
             <p className="mt-1">Heer Collection Flagship Store</p>
-            <p className="text-blue-700">MM Alam Road, Gulberg III, Lahore</p>
+            <p className="text-[#064E3B]">MM Alam Road, Gulberg III, Lahore</p>
             <p className="mt-1 text-gray-600">
               Hours: Mon - Sat: 11:00 AM - 10:00 PM | Sun: 2:00 PM - 10:00 PM
             </p>
@@ -425,7 +425,7 @@ export default function CheckoutForm({
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-6">
           <Link
             href="/"
-            className="w-full sm:w-auto inline-flex items-center justify-center rounded-xl bg-[#005BD3] px-8 py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-[#0048A8] transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center rounded-xl bg-[#064E3B] px-8 py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-[#043D30] transition-colors"
           >
             Continue Shopping
           </Link>
@@ -465,7 +465,7 @@ export default function CheckoutForm({
           {!user ? (
             <Link
               href="/auth/login?redirect=/checkout"
-              className="text-sm font-medium text-[#005BD3] hover:underline"
+              className="text-sm font-medium text-[#064E3B] hover:underline"
             >
               Sign in
             </Link>
@@ -483,7 +483,7 @@ export default function CheckoutForm({
             "relative rounded-xl border bg-white transition-all",
             errors.email
               ? "border-[#DC2626] ring-1 ring-[#DC2626]"
-              : "border-gray-300 focus-within:border-[#005BD3] focus-within:ring-2 focus-within:ring-[#005BD3]/20"
+              : "border-gray-300 focus-within:border-[#064E3B] focus-within:ring-2 focus-within:ring-[#064E3B]/20"
           )}
         >
           <label className="absolute top-1.5 left-3.5 text-[11px] font-normal text-gray-500 pointer-events-none">
@@ -526,7 +526,7 @@ export default function CheckoutForm({
             type="checkbox"
             checked={emailOffers}
             onChange={(e) => setEmailOffers(e.target.checked)}
-            className="h-4 w-4 rounded border-gray-300 text-[#005BD3] focus:ring-[#005BD3]"
+            className="h-4 w-4 rounded border-gray-300 text-[#064E3B] focus:ring-[#064E3B]"
           />
           <span className="text-sm text-gray-800">
             Email me with news and offers
@@ -549,7 +549,7 @@ export default function CheckoutForm({
               "relative rounded-xl border bg-white transition-all",
               errors.searchCity || errors.city
                 ? "border-[#DC2626] ring-1 ring-[#DC2626]"
-                : "border-gray-300 focus-within:border-[#005BD3] focus-within:ring-2 focus-within:ring-[#005BD3]/20"
+                : "border-gray-300 focus-within:border-[#064E3B] focus-within:ring-2 focus-within:ring-[#064E3B]/20"
             )}
           >
             <input
@@ -592,9 +592,9 @@ export default function CheckoutForm({
                     key={`${c.name}-${c.province}`}
                     onClick={() => handleSelectCity(c)}
                     className={cn(
-                      "w-full px-3.5 py-2 text-left text-sm flex items-center justify-between hover:bg-blue-50 transition-colors",
+                      "w-full px-3.5 py-2 text-left text-sm flex items-center justify-between hover:bg-[#0B5D48]/5 transition-colors",
                       selectedCity?.name === c.name
-                        ? "bg-blue-50/70 font-semibold text-[#005BD3]"
+                        ? "bg-[#0B5D48]/5 font-semibold text-[#064E3B]"
                         : "text-gray-800"
                     )}
                   >
@@ -627,10 +627,10 @@ export default function CheckoutForm({
           {/* First Name */}
           <div
             className={cn(
-              "relative rounded-xl border bg-[#F0F5FF]/50 transition-all",
+              "relative rounded-xl border bg-[#FAF7F0] transition-all",
               errors.firstName
                 ? "border-[#DC2626] ring-1 ring-[#DC2626]"
-                : "border-gray-300 focus-within:border-[#005BD3] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#005BD3]/20"
+                : "border-gray-300 focus-within:border-[#064E3B] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#064E3B]/20"
             )}
           >
             <label className="absolute top-1.5 left-3.5 text-[11px] font-normal text-gray-500 pointer-events-none">
@@ -657,10 +657,10 @@ export default function CheckoutForm({
           {/* Last Name */}
           <div
             className={cn(
-              "relative rounded-xl border bg-[#F0F5FF]/50 transition-all",
+              "relative rounded-xl border bg-[#FAF7F0] transition-all",
               errors.lastName
                 ? "border-[#DC2626] ring-1 ring-[#DC2626]"
-                : "border-gray-300 focus-within:border-[#005BD3] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#005BD3]/20"
+                : "border-gray-300 focus-within:border-[#064E3B] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#064E3B]/20"
             )}
           >
             <label className="absolute top-1.5 left-3.5 text-[11px] font-normal text-gray-500 pointer-events-none">
@@ -691,7 +691,7 @@ export default function CheckoutForm({
             "relative rounded-xl border bg-white mb-3 transition-all",
             errors.address
               ? "border-[#DC2626] ring-1 ring-[#DC2626]"
-              : "border-gray-300 focus-within:border-[#005BD3] focus-within:ring-2 focus-within:ring-[#005BD3]/20"
+              : "border-gray-300 focus-within:border-[#064E3B] focus-within:ring-2 focus-within:ring-[#064E3B]/20"
           )}
         >
           <label className="absolute top-1.5 left-3.5 text-[11px] font-normal text-gray-500 pointer-events-none">
@@ -725,7 +725,7 @@ export default function CheckoutForm({
                 "relative rounded-xl border bg-white transition-all",
                 errors.city
                   ? "border-[#DC2626] ring-1 ring-[#DC2626]"
-                  : "border-gray-300 focus-within:border-[#005BD3] focus-within:ring-2 focus-within:ring-[#005BD3]/20"
+                  : "border-gray-300 focus-within:border-[#064E3B] focus-within:ring-2 focus-within:ring-[#064E3B]/20"
               )}
             >
               <label className="absolute top-1.5 left-3.5 text-[11px] font-normal text-gray-500 pointer-events-none">
@@ -753,7 +753,7 @@ export default function CheckoutForm({
           </div>
 
           {/* Postal code (optional) */}
-          <div className="relative rounded-xl border border-gray-300 bg-white focus-within:border-[#005BD3] focus-within:ring-2 focus-within:ring-[#005BD3]/20 transition-all h-[54px]">
+          <div className="relative rounded-xl border border-gray-300 bg-white focus-within:border-[#064E3B] focus-within:ring-2 focus-within:ring-[#064E3B]/20 transition-all h-[54px]">
             <label className="absolute top-1.5 left-3.5 text-[11px] font-normal text-gray-500 pointer-events-none">
               Postal code (optional)
             </label>
@@ -773,7 +773,7 @@ export default function CheckoutForm({
             "relative rounded-xl border bg-white mt-3 mb-3 transition-all",
             errors.phone
               ? "border-[#DC2626] ring-1 ring-[#DC2626]"
-              : "border-gray-300 focus-within:border-[#005BD3] focus-within:ring-2 focus-within:ring-[#005BD3]/20"
+              : "border-gray-300 focus-within:border-[#064E3B] focus-within:ring-2 focus-within:ring-[#064E3B]/20"
           )}
         >
           <label className="absolute top-1.5 left-3.5 text-[11px] font-normal text-gray-500 pointer-events-none">
@@ -815,7 +815,7 @@ export default function CheckoutForm({
             type="checkbox"
             checked={saveInfo}
             onChange={(e) => setSaveInfo(e.target.checked)}
-            className="h-4 w-4 rounded border-gray-300 text-[#005BD3] focus:ring-[#005BD3]"
+            className="h-4 w-4 rounded border-gray-300 text-[#064E3B] focus:ring-[#064E3B]"
           />
           <span className="text-sm text-gray-800">
             Save this information for next time
@@ -848,7 +848,7 @@ export default function CheckoutForm({
                 className={cn(
                   "w-full py-3.5 px-4 rounded-xl font-semibold text-sm md:text-base flex items-center justify-center gap-2.5 transition-all shadow-xs",
                   deliveryMethod === method
-                    ? "bg-[#005BD3] text-white shadow-md shadow-blue-500/20"
+                    ? "bg-[#064E3B] text-white shadow-md shadow-[#064E3B]/20"
                     : "bg-white border border-gray-300 text-gray-800 hover:bg-gray-50"
                 )}
               >
@@ -878,7 +878,7 @@ export default function CheckoutForm({
           <div
             className={cn(
               "transition-colors",
-              paymentMethod === "cod" ? "bg-blue-50/20" : "bg-white"
+              paymentMethod === "cod" ? "bg-[#0B5D48]/5" : "bg-white"
             )}
           >
             <label className="flex items-center justify-between p-4 cursor-pointer select-none" onClick={() => setPaymentMethod("cod")}>
@@ -887,12 +887,12 @@ export default function CheckoutForm({
                   className={cn(
                     "flex h-4 w-4 items-center justify-center rounded-full border-2 transition-all",
                     paymentMethod === "cod"
-                      ? "border-[#005BD3] bg-white"
+                      ? "border-[#064E3B] bg-white"
                       : "border-gray-400 bg-white"
                   )}
                 >
                   {paymentMethod === "cod" && (
-                    <span className="h-2 w-2 rounded-full bg-[#005BD3]" />
+                    <span className="h-2 w-2 rounded-full bg-[#064E3B]" />
                   )}
                 </span>
                 <span className="text-sm font-medium text-gray-900">
@@ -911,7 +911,7 @@ export default function CheckoutForm({
           <div
             className={cn(
               "transition-colors",
-              paymentMethod === "card" ? "bg-blue-50/20" : "bg-white"
+              paymentMethod === "card" ? "bg-[#0B5D48]/5" : "bg-white"
             )}
           >
             <label
@@ -923,12 +923,12 @@ export default function CheckoutForm({
                   className={cn(
                     "flex h-4 w-4 items-center justify-center rounded-full border-2 transition-all",
                     paymentMethod === "card"
-                      ? "border-[#005BD3] bg-white"
+                      ? "border-[#064E3B] bg-white"
                       : "border-gray-400 bg-white"
                   )}
                 >
                   {paymentMethod === "card" && (
-                    <span className="h-2 w-2 rounded-full bg-[#005BD3]" />
+                    <span className="h-2 w-2 rounded-full bg-[#064E3B]" />
                   )}
                 </span>
                 <span className="text-sm font-medium text-gray-900">
@@ -948,7 +948,7 @@ export default function CheckoutForm({
             {paymentMethod === "card" && (
               <div className="p-4 pt-2 border-t border-gray-200/80 bg-gray-50/60 space-y-3">
                 {/* Card Number */}
-                <div className="relative rounded-xl border border-gray-300 bg-white focus-within:border-[#005BD3] focus-within:ring-2 focus-within:ring-[#005BD3]/20">
+                <div className="relative rounded-xl border border-gray-300 bg-white focus-within:border-[#064E3B] focus-within:ring-2 focus-within:ring-[#064E3B]/20">
                   <label className="absolute top-1.5 left-3.5 text-[11px] font-normal text-gray-500 pointer-events-none">
                     Card number
                   </label>
@@ -965,7 +965,7 @@ export default function CheckoutForm({
 
                 <div className="grid grid-cols-2 gap-3">
                   {/* Expiration date */}
-                  <div className="relative rounded-xl border border-gray-300 bg-white focus-within:border-[#005BD3] focus-within:ring-2 focus-within:ring-[#005BD3]/20">
+                  <div className="relative rounded-xl border border-gray-300 bg-white focus-within:border-[#064E3B] focus-within:ring-2 focus-within:ring-[#064E3B]/20">
                     <label className="absolute top-1.5 left-3.5 text-[11px] font-normal text-gray-500 pointer-events-none">
                       Expiration date (MM / YY)
                     </label>
@@ -980,7 +980,7 @@ export default function CheckoutForm({
                   </div>
 
                   {/* Security code */}
-                  <div className="relative rounded-xl border border-gray-300 bg-white focus-within:border-[#005BD3] focus-within:ring-2 focus-within:ring-[#005BD3]/20">
+                  <div className="relative rounded-xl border border-gray-300 bg-white focus-within:border-[#064E3B] focus-within:ring-2 focus-within:ring-[#064E3B]/20">
                     <label className="absolute top-1.5 left-3.5 text-[11px] font-normal text-gray-500 pointer-events-none">
                       Security code (CVV)
                     </label>
@@ -997,7 +997,7 @@ export default function CheckoutForm({
                 </div>
 
                 {/* Name on card */}
-                <div className="relative rounded-xl border border-gray-300 bg-white focus-within:border-[#005BD3] focus-within:ring-2 focus-within:ring-[#005BD3]/20">
+                <div className="relative rounded-xl border border-gray-300 bg-white focus-within:border-[#064E3B] focus-within:ring-2 focus-within:ring-[#064E3B]/20">
                   <label className="absolute top-1.5 left-3.5 text-[11px] font-normal text-gray-500 pointer-events-none">
                     Name on card
                   </label>
@@ -1017,7 +1017,7 @@ export default function CheckoutForm({
           <div
             className={cn(
               "transition-colors",
-              paymentMethod === "payfast" ? "bg-blue-50/20" : "bg-white"
+              paymentMethod === "payfast" ? "bg-[#0B5D48]/5" : "bg-white"
             )}
           >
             <label
@@ -1029,12 +1029,12 @@ export default function CheckoutForm({
                   className={cn(
                     "flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-2 transition-all",
                     paymentMethod === "payfast"
-                      ? "border-[#005BD3] bg-white"
+                      ? "border-[#064E3B] bg-white"
                       : "border-gray-400 bg-white"
                   )}
                 >
                   {paymentMethod === "payfast" && (
-                    <span className="h-2 w-2 rounded-full bg-[#005BD3]" />
+                    <span className="h-2 w-2 rounded-full bg-[#064E3B]" />
                   )}
                 </span>
                 <span className="text-sm font-medium text-gray-900 leading-tight">
@@ -1077,7 +1077,7 @@ export default function CheckoutForm({
           <label
             className={cn(
               "flex items-center gap-3 p-4 cursor-pointer select-none transition-colors",
-              billingSameAsShipping ? "bg-blue-50/20" : "bg-white"
+              billingSameAsShipping ? "bg-[#0B5D48]/5" : "bg-white"
             )}
             onClick={() => setBillingSameAsShipping(true)}
           >
@@ -1085,12 +1085,12 @@ export default function CheckoutForm({
               className={cn(
                 "flex h-4 w-4 items-center justify-center rounded-full border-2 transition-all",
                 billingSameAsShipping
-                  ? "border-[#005BD3] bg-white"
+                  ? "border-[#064E3B] bg-white"
                   : "border-gray-400 bg-white"
               )}
             >
               {billingSameAsShipping && (
-                <span className="h-2 w-2 rounded-full bg-[#005BD3]" />
+                <span className="h-2 w-2 rounded-full bg-[#064E3B]" />
               )}
             </span>
             <span className="text-sm font-medium text-gray-900">
@@ -1102,7 +1102,7 @@ export default function CheckoutForm({
           <div
             className={cn(
               "transition-colors",
-              !billingSameAsShipping ? "bg-blue-50/20" : "bg-white"
+              !billingSameAsShipping ? "bg-[#0B5D48]/5" : "bg-white"
             )}
           >
             <label
@@ -1113,12 +1113,12 @@ export default function CheckoutForm({
                 className={cn(
                   "flex h-4 w-4 items-center justify-center rounded-full border-2 transition-all",
                   !billingSameAsShipping
-                    ? "border-[#005BD3] bg-white"
+                    ? "border-[#064E3B] bg-white"
                     : "border-gray-400 bg-white"
                 )}
               >
                 {!billingSameAsShipping && (
-                  <span className="h-2 w-2 rounded-full bg-[#005BD3]" />
+                  <span className="h-2 w-2 rounded-full bg-[#064E3B]" />
                 )}
               </span>
               <span className="text-sm font-medium text-gray-900">
@@ -1130,7 +1130,7 @@ export default function CheckoutForm({
             {!billingSameAsShipping && (
               <div className="p-4 pt-2 border-t border-gray-200/80 bg-gray-50/60 space-y-3">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div className="relative rounded-xl border border-gray-300 bg-white focus-within:border-[#005BD3] focus-within:ring-2 focus-within:ring-[#005BD3]/20">
+                  <div className="relative rounded-xl border border-gray-300 bg-white focus-within:border-[#064E3B] focus-within:ring-2 focus-within:ring-[#064E3B]/20">
                     <label className="absolute top-1.5 left-3.5 text-[11px] font-normal text-gray-500 pointer-events-none">
                       First name
                     </label>
@@ -1141,7 +1141,7 @@ export default function CheckoutForm({
                       className="w-full pt-5 pb-2 px-3.5 text-sm text-gray-900 bg-transparent outline-none rounded-xl"
                     />
                   </div>
-                  <div className="relative rounded-xl border border-gray-300 bg-white focus-within:border-[#005BD3] focus-within:ring-2 focus-within:ring-[#005BD3]/20">
+                  <div className="relative rounded-xl border border-gray-300 bg-white focus-within:border-[#064E3B] focus-within:ring-2 focus-within:ring-[#064E3B]/20">
                     <label className="absolute top-1.5 left-3.5 text-[11px] font-normal text-gray-500 pointer-events-none">
                       Last name
                     </label>
@@ -1154,7 +1154,7 @@ export default function CheckoutForm({
                   </div>
                 </div>
 
-                <div className="relative rounded-xl border border-gray-300 bg-white focus-within:border-[#005BD3] focus-within:ring-2 focus-within:ring-[#005BD3]/20">
+                <div className="relative rounded-xl border border-gray-300 bg-white focus-within:border-[#064E3B] focus-within:ring-2 focus-within:ring-[#064E3B]/20">
                   <label className="absolute top-1.5 left-3.5 text-[11px] font-normal text-gray-500 pointer-events-none">
                     Address
                   </label>
@@ -1167,7 +1167,7 @@ export default function CheckoutForm({
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div className="relative rounded-xl border border-gray-300 bg-white focus-within:border-[#005BD3] focus-within:ring-2 focus-within:ring-[#005BD3]/20">
+                  <div className="relative rounded-xl border border-gray-300 bg-white focus-within:border-[#064E3B] focus-within:ring-2 focus-within:ring-[#064E3B]/20">
                     <label className="absolute top-1.5 left-3.5 text-[11px] font-normal text-gray-500 pointer-events-none">
                       City
                     </label>
@@ -1178,7 +1178,7 @@ export default function CheckoutForm({
                       className="w-full pt-5 pb-2 px-3.5 text-sm text-gray-900 bg-transparent outline-none rounded-xl"
                     />
                   </div>
-                  <div className="relative rounded-xl border border-gray-300 bg-white focus-within:border-[#005BD3] focus-within:ring-2 focus-within:ring-[#005BD3]/20">
+                  <div className="relative rounded-xl border border-gray-300 bg-white focus-within:border-[#064E3B] focus-within:ring-2 focus-within:ring-[#064E3B]/20">
                     <label className="absolute top-1.5 left-3.5 text-[11px] font-normal text-gray-500 pointer-events-none">
                       Postal code (optional)
                     </label>
@@ -1191,7 +1191,7 @@ export default function CheckoutForm({
                   </div>
                 </div>
 
-                <div className="relative rounded-xl border border-gray-300 bg-white focus-within:border-[#005BD3] focus-within:ring-2 focus-within:ring-[#005BD3]/20">
+                <div className="relative rounded-xl border border-gray-300 bg-white focus-within:border-[#064E3B] focus-within:ring-2 focus-within:ring-[#064E3B]/20">
                   <label className="absolute top-1.5 left-3.5 text-[11px] font-normal text-gray-500 pointer-events-none">
                     Phone
                   </label>
@@ -1215,7 +1215,7 @@ export default function CheckoutForm({
         <button
           type="submit"
           disabled={isSubmitting || items.length === 0}
-          className="w-full py-4 px-6 rounded-xl font-semibold text-base text-white bg-[#005BD3] hover:bg-[#0048A8] active:scale-[0.99] transition-all shadow-md shadow-blue-600/20 disabled:opacity-50 disabled:pointer-events-none flex items-center justify-center gap-2"
+          className="w-full py-4 px-6 rounded-xl font-semibold text-base text-white bg-[#064E3B] hover:bg-[#043D30] active:scale-[0.99] transition-all shadow-md shadow-[#064E3B]/20 disabled:opacity-50 disabled:pointer-events-none flex items-center justify-center gap-2"
         >
           {isSubmitting ? (
             <>

@@ -115,5 +115,6 @@ src/
 ## Notes
 
 - Storefront data is requested through `src/services/*` and `src/lib/axios.ts`. Set `NEXT_PUBLIC_API_URL` to the backend API base URL when it differs from the local default.
+- WhatsApp support is optional. Set `NEXT_PUBLIC_WHATSAPP_NUMBER` in `.env.local` to an international phone number (8–15 digits, with or without a leading `+`) to show the floating chat button.
 - Auth/cart/wishlist state persists via `localStorage` (Zustand `persist`).
 - Launch dev server with Turbopack by default; production build uses static generation for catalog routes.
